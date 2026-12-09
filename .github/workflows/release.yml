@@ -1,4 +1,8 @@
 name: Release CI
+
+permissions:
+  id-token: write # Required for npm Trusted Publishing (OIDC)
+  contents: write # Required for semantic-release to push tags and commits
 on:
   push:
     branches:
@@ -24,10 +28,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '20'
-
-      - name: Setup npm 7
-        run: npm i -g npm@7 --registry=https://registry.npmjs.org
-
       - name: Install bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -40,4 +40,3 @@ jobs:
         run: bun run release
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
