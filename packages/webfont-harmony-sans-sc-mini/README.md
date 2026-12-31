@@ -38,7 +38,7 @@ This significantly reduces first paint font payload for mixed-language pages.
 
 #### 📝 License
 
-Copyright © 2026 [LobeHub][profile-url]. <br />
+Copyright © 2027 [LobeHub][profile-url]. <br />
 This project is [MIT](./LICENSE) licensed.
 
 <!-- LINK GROUP -->
